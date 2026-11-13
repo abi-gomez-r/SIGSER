@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="h4">Bienvenida/o, {{ session.nombre }}</h1>
+<p class="text-muted">Rol: {{ session.rol }}</p>
+<div class="list-group">
+  {% if session.rol in ('coordinador', 'administrador') %}
+    <a class="list-group-item list-group-item-action" href="{{ url_for('estudiantes.lista') }}">Estudiantes</a>
+    <a class="list-group-item list-group-item-action" href="{{ url_for('empresas.lista') }}">Empresas e instituciones</a>
+  {% endif %}
+  <a class="list-group-item list-group-item-action" href="{{ url_for('proyectos.lista') }}">
+    {{ 'Proyectos' if session.rol in ('coordinador', 'administrador') else 'Proyectos disponibles' }}
+  </a>
+  {% if session.rol == 'administrador' %}
+    <a class="list-group-item list-group-item-action" href="{{ url_for('auth.usuarios') }}">Gestión de usuarios</a>
+  {% endif %}
+  {# Aquí se agregarán los enlaces de los siguientes módulos por rol #}
+</div>
+{% endblock %}

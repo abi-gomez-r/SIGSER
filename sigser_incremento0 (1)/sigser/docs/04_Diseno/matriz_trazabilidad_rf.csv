@@ -1,0 +1,24 @@
+﻿RF,Descripcion,CU,Componente_diseno,Archivo_codigo,Caso_prueba_planeado,Prueba_ejecutada,Estado
+RF-01,"Registrar datos de alumnos (nombre, control, asesores, créditos)",CU-02,Perfil / Estudiante,app/rutas/estudiantes.py,CP-01,test_coordinador_registra_estudiante_y_lo_desactiva (solo registro básico),Parcial: faltan créditos y asesores
+RF-02,Acceso con número de control o usuario y contraseña,CU-01,Auth / Usuario,app/rutas/auth.py,CP-02,test_login_correcto_redirige_al_panel_y_guarda_rol,Parcial: solo por correo
+RF-03,Administrar cuentas de usuarios autorizados,CU-02,Administración / Usuario,app/rutas/estudiantes.py; app/rutas/auth.py (usuarios),CP-03,test_coordinador_registra_estudiante_y_lo_desactiva (activar/desactivar),Parcial: solo estudiantes; /admin/usuarios solo lista
+RF-04,Consultar información según permisos,CU-01,Auth / autorización,app/servicios/permisos.py,CP-04,test_estudiante_recibe_403_en_rutas_de_gestion; test_estudiante_autenticado_recibe_403_en_gestion,"Parcial: solo por rol, sin control por registro propio"
+RF-05,Consultar catálogo de empresas con convenio,CU-03,Catálogo / Empresa,app/rutas/empresas.py,CP-05,—,Parcial: el estudiante no tiene acceso
+RF-06,Administrar información de empresas,CU-03,Catálogo / Empresa,app/rutas/empresas.py,CP-06,—,Parcial: sin prueba
+RF-07,Relacionar empresa con proyectos,CU-03 / CU-04,Proyectos / Empresa,app/rutas/proyectos.py,CP-07,—,Parcial: sin prueba
+RF-08,Alumnos registran propuestas de proyectos,CU-04,Propuestas / Proyecto,—,CP-08,—,Sin iniciar
+RF-09,Adjuntar documentación a la propuesta,CU-04,Adjuntos / Documento,—,CP-09,—,Sin iniciar
+RF-10,Coordinador y jefe de carrera revisan propuestas,CU-05,Revisión / Proyecto,—,CP-10,—,Sin iniciar
+RF-11,Registrar aprobación o rechazo de propuesta,CU-06,Revisión / Revisión,—,CP-11,—,Sin iniciar
+RF-12,Registrar solicitudes,CU-07,Solicitudes / Solicitud,—,CP-12,—,Sin iniciar
+RF-13,"Relacionar solicitud con alumno, proyecto y empresa",CU-07,Solicitudes / Solicitud,—,CP-13,—,Sin iniciar
+RF-14,Consultar estado de solicitudes y propuestas,CU-08,Consulta / Proyecto-Solicitud,—,CP-14,—,Sin iniciar
+RF-15,Personal autorizado consulta solicitudes,CU-07,Bandeja / Solicitud,—,CP-15,—,Sin iniciar
+RF-16,Registrar observaciones de revisión,CU-07,Observaciones / Observación,—,CP-16,—,Sin iniciar
+RF-17,Administrar formatos y documentos,CU-09,Plantillas / Formato,—,CP-17,—,Sin iniciar
+RF-18,Generar o consultar avisos de recepción y liberación,CU-10,Emisión / Formato,—,CP-18,—,Sin iniciar
+RF-19,Generar o consultar actas y reportes de avance,CU-10,Reportes / Formato,—,CP-19,—,Sin iniciar
+RF-20,Registrar horas realizadas,CU-11,Bitácora / RegistroHora,—,CP-20,—,Sin iniciar
+RF-21,La empresa valida las horas,CU-12,Validación / RegistroHora,—,CP-21,—,Sin iniciar
+RF-22,Consultar horas acumuladas y cumplimiento,CU-11,Avance / vista de horas,—,CP-22,—,Sin iniciar
+RF-23,Consultar reportes de avance de horas,CU-13,Reporte / vista de horas,—,CP-23,—,Sin iniciar

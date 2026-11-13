@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block contenido %}
+<h1 class="h4 mb-3">{{ 'Nuevo estudiante' if creando else 'Editar estudiante' }}</h1>
+<form method="post" class="card card-body shadow-sm" style="max-width:640px" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ campo('nombre', 'Nombre completo', datos, req=True, maxlength=120) }}
+  {{ campo('correo', 'Correo', datos, 'email', True, 120) }}
+  {{ campo('num_control', 'Número de control (8 dígitos)', datos, req=True, maxlength=8) }}
+  {{ campo('carrera', 'Carrera', datos, req=True, maxlength=80) }}
+  {{ campo('semestre', 'Semestre', datos, 'number', True) }}
+  {{ campo('telefono', 'Teléfono', datos, 'tel', maxlength=20) }}
+  {% if creando %}
+  <div class="mb-3">
+    <label class="form-label" for="password">Contraseña temporal (mín. 8) *</label>
+    <input class="form-control" id="password" name="password" type="password" required minlength="8" autocomplete="new-password">
+  </div>
+  {% endif %}
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('estudiantes.lista') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

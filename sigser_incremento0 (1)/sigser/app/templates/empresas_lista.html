@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">Empresas e instituciones</h1>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('empresas.nueva') }}">+ Nueva empresa</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-auto"><input class="form-control form-control-sm" name="q" value="{{ q }}" placeholder="Razón social, RFC o responsable"></div>
+  <div class="col-auto"><button class="btn btn-sm btn-outline-secondary">Buscar</button></div>
+</form>
+<table class="table table-sm table-striped bg-white align-middle">
+  <thead><tr><th>Razón social</th><th>RFC</th><th>Giro</th><th>Responsable</th><th>Contacto</th><th></th></tr></thead>
+  <tbody>
+  {% for f in filas %}
+    <tr>
+      <td>{{ f.razon_social }}</td><td>{{ f.rfc or '—' }}</td><td>{{ f.giro or '—' }}</td>
+      <td>{{ f.responsable or '—' }}</td><td>{{ f.correo_contacto or f.telefono or '—' }}</td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('empresas.editar', id_empresa=f.id_empresa) }}">Editar</a></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-center text-muted">Sin resultados.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

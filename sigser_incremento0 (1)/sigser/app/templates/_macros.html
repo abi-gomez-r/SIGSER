@@ -1,0 +1,7 @@
+{% macro campo(nombre, etiqueta, datos, tipo='text', req=False, maxlength=None) %}
+<div class="mb-3">
+  <label class="form-label" for="{{ nombre }}">{{ etiqueta }}{% if req %} *{% endif %}</label>
+  <input class="form-control" id="{{ nombre }}" name="{{ nombre }}" type="{{ tipo }}"
+         value="{{ datos.get(nombre, '') }}"{% if req %} required{% endif %}{% if maxlength %} maxlength="{{ maxlength }}"{% endif %}>
+</div>
+{% endmacro %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">{{ 'Proyectos' if gestion else 'Proyectos disponibles' }}</h1>
+  {% if gestion %}<a class="btn btn-primary btn-sm" href="{{ url_for('proyectos.nuevo') }}">+ Nuevo proyecto</a>{% endif %}
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-auto">
+    <select class="form-select form-select-sm" name="tipo" onchange="this.form.submit()">
+      <option value="">Todos los tipos</option>
+      {% for clave, nombre in tipos.items() %}
+        <option value="{{ clave }}" {{ 'selected' if clave == tipo }}>{{ nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+<table class="table table-sm table-striped bg-white align-middle">
+  <thead><tr><th>Título</th><th>Empresa</th><th>Tipo</th><th>Cupo</th><th>Horas</th>{% if gestion %}<th>Estado</th><th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for f in filas %}
+    <tr>
+      <td>{{ f.titulo }}{% if f.descripcion %}<div class="small text-muted">{{ f.descripcion }}</div>{% endif %}</td>
+      <td>{{ f.razon_social }}</td><td>{{ tipos[f.tipo] }}</td><td>{{ f.cupo }}</td><td>{{ f.horas_requeridas }}</td>
+      {% if gestion %}
+      <td>{{ f.estado|capitalize }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('proyectos.editar', id_proyecto=f.id_proyecto) }}">Editar</a>
+        <form class="d-inline" method="post" action="{{ url_for('proyectos.estado', id_proyecto=f.id_proyecto) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-sm btn-outline-secondary">{{ 'Cerrar' if f.estado == 'abierto' else 'Reabrir' }}</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="text-center text-muted">No hay proyectos.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIGSER</title>
+  <link href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-primary mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('auth.panel') }}">SIGSER</a>
+    {% if session.id_usuario %}
+    <form method="post" action="{{ url_for('auth.logout') }}" class="d-flex align-items-center gap-3 m-0">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <span class="text-white small">{{ session.nombre }} ({{ session.rol }})</span>
+      <button class="btn btn-sm btn-outline-light">Salir</button>
+    </form>
+    {% endif %}
+  </div>
+</nav>
+<main class="container">
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in mensajes %}
+      <div class="alert alert-{{ cat }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

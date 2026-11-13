@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="h4">Bienvenida/o, {{ session.nombre }}</h1>
+<p class="text-muted">Rol: {{ session.rol }}</p>
+<div class="list-group">
+  {% if session.rol == 'administrador' %}
+    <a class="list-group-item list-group-item-action" href="{{ url_for('auth.usuarios') }}">Gestión de usuarios</a>
+  {% endif %}
+  {# Aquí se irán agregando los enlaces de los siguientes módulos por rol #}
+</div>
+{% endblock %}

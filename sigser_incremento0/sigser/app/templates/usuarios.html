@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1 class="h4 mb-3">Usuarios</h1>
+<table class="table table-sm table-striped bg-white">
+  <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Activo</th></tr></thead>
+  <tbody>
+  {% for u in usuarios %}
+    <tr><td>{{ u.id_usuario }}</td><td>{{ u.nombre }}</td><td>{{ u.correo }}</td><td>{{ u.rol }}</td><td>{{ 'Sí' if u.activo else 'No' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
