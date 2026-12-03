@@ -4,6 +4,16 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El version
 
 ## [Sin publicar]
 
+## [1.0.1] - 2026-12-03
+
+VersiÃ³n final para entrega acadÃ©mica.
+
+### Incluido
+- OrganizaciÃ³n del repositorio y documentaciÃ³n por fases del checklist.
+- CorrecciÃ³n de descarga segura de reportes PDF.
+- Escudo institucional visible en la barra superior.
+- Ramas GitFlow y etiqueta de versiÃ³n final.
+
 ### Corregido
 - Descarga de reportes: se normalizan rutas guardadas con separadores de Windows o POSIX y se controla la ausencia del archivo para evitar errores internos.
 
