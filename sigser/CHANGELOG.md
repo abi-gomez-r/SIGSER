@@ -4,6 +4,12 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El version
 
 ## [Sin publicar]
 
+### Corregido
+- Descarga de reportes: se normalizan rutas guardadas con separadores de Windows o POSIX y se controla la ausencia del archivo para evitar errores internos.
+
+### Pendiente de recurso institucional
+- La interfaz ya busca `app/static/img/logo_itsjr.png` (o `.svg`, `.jpg`, `.jpeg`, `.webp`) en la esquina superior izquierda. Falta incorporar el archivo oficial del escudo.
+
 ### Agregado (Incremento 2: postulaciones, modalidades, reportes e interfaz)
 - Secciones separadas de **Servicio social** y **Residencias profesionales** (`/servicio-social/` y `/residencias/`).
 - El estudiante ve los proyectos abiertos de cada modalidad, se **postula** y sigue el estado de sus postulaciones; puede cancelarlas mientras estén enviadas o en revisión (RF-12 a RF-14).
