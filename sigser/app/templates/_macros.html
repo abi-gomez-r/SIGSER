@@ -1,0 +1,17 @@
+{% macro campo(nombre, etiqueta, datos, tipo='text', req=False, maxlength=None) %}
+<div class="mb-3">
+  <label class="form-label" for="{{ nombre }}">{{ etiqueta }}{% if req %} *{% endif %}</label>
+  <input class="form-control" id="{{ nombre }}" name="{{ nombre }}" type="{{ tipo }}"
+         value="{{ datos.get(nombre, '') }}"{% if req %} required{% endif %}{% if maxlength %} maxlength="{{ maxlength }}"{% endif %}>
+</div>
+{% endmacro %}
+
+{# Etiqueta de color para un estado (postulaciones y reportes) #}
+{% macro estado(e) %}
+  {% set mapa = {
+    'enviada': ('azul', 'Enviada'), 'en_revision': ('ambar', 'En revisión'), 'aprobada': ('verde', 'Aprobada'),
+    'rechazada': ('rojo', 'Rechazada'), 'cancelada': ('gris', 'Cancelada'),
+    'pendiente': ('ambar', 'Pendiente'), 'aceptado': ('verde', 'Aceptado'), 'rechazado': ('rojo', 'Rechazado') } %}
+  {% set datos = mapa.get(e, ('gris', e)) %}
+  <span class="estado estado-{{ datos[0] }}">{{ datos[1] }}</span>
+{% endmacro %}

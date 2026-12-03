@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<div class="encabezado"><div><h1><i class="bi bi-calendar-check"></i> Bitácora de horas</h1><p>{{ a.titulo }} · {{ a.estudiante }} · {{ a.tipo|replace('_',' ')|title }}</p></div></div>
+<a class="btn btn-outline-secondary mb-3" href="{{ url_for('horas.inicio') }}">Volver a asignaciones</a>
+<div class="tarjeta mb-3"><h2>Avance de horas</h2><p><strong>{{ resumen.validadas }}</strong> de <strong>{{ resumen.horas_requeridas }}</strong> horas validadas · {{ resumen.pendientes }} horas pendientes.</p>
+{% set porcentaje = ((resumen.validadas|float / resumen.horas_requeridas|float) * 100) if resumen.horas_requeridas else 0 %}
+<div class="progress" role="progressbar" aria-label="Avance validado" aria-valuenow="{{ porcentaje }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: {{ [porcentaje, 100]|min }}%">{{ '%.1f'|format(porcentaje) }}%</div></div></div>
+{% if a.estado == 'activa' %}<div class="tarjeta mb-3"><h2>Registrar jornada</h2>
+<p class="text-muted">{{ 'La empresa validará las horas que captures.' if rol == 'estudiante' else 'Las jornadas registradas por la empresa se validarán directamente.' }} Máximo 12 horas entre registros de una misma fecha.</p>
+<form method="post" action="{{ url_for('horas.agregar', id_asignacion=a.id_asignacion) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="row g-3"><div class="col-md-3"><label class="form-label" for="fecha">Fecha</label><input class="form-control" type="date" id="fecha" name="fecha" value="{{ hoy }}" max="{{ hoy }}" required></div>
+<div class="col-md-3"><label class="form-label" for="horas">Horas</label><input class="form-control" type="number" min="0.1" max="12" step="0.1" id="horas" name="horas" required></div>
+<div class="col-md-6"><label class="form-label" for="actividad">Actividad realizada</label><input class="form-control" id="actividad" name="actividad" minlength="5" maxlength="300" required></div></div>
+<button type="submit" class="btn btn-primary mt-3">Guardar jornada</button></form></div>{% endif %}
+<div class="tarjeta"><h2>Historial de jornadas</h2><div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Fecha</th><th>Horas</th><th>Actividad</th><th>Capturada por</th><th>Estado</th>{% if rol == 'empresa' %}<th>Revisar</th>{% endif %}</tr></thead><tbody>
+{% for r in filas %}<tr><td>{{ r.fecha.strftime('%d/%m/%Y') }}</td><td>{{ r.horas }}</td><td>{{ r.actividad }}</td><td>{{ r.capturista or r.origen|title }}</td><td>{{ r.estado|capitalize }}</td>
+{% if rol == 'empresa' %}<td>{% if r.estado == 'pendiente' and a.estado == 'activa' %}<form class="d-inline" method="post" action="{{ url_for('horas.revisar', id_registro=r.id_registro) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-success btn-sm" name="accion" value="validar">Validar</button> <button class="btn btn-outline-danger btn-sm" name="accion" value="rechazar">Rechazar</button></form>{% else %}—{% endif %}</td>{% endif %}</tr>
+{% else %}<tr><td colspan="{{ 6 if rol == 'empresa' else 5 }}">Todavía no hay jornadas registradas.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

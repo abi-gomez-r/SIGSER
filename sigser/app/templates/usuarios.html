@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">Cuentas de usuario</h1>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('usuarios.nuevo') }}">+ Nueva cuenta</a>
+</div>
+<p class="text-muted small">Las cuentas de estudiantes se registran y editan en el módulo Estudiantes (personal administrativo).</p>
+<div class="table-responsive">
+<table class="table table-sm table-striped bg-white align-middle">
+  <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Usuario</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for u in usuarios %}
+    <tr>
+      <td>{{ u.id_usuario }}</td><td>{{ u.nombre }}</td><td>{{ u.correo }}</td>
+      <td>{{ u.nombre_usuario or '—' }}</td><td>{{ u.rol }}</td>
+      <td>{{ 'Activa' if u.activo else 'Inactiva' }}{% if u.debe_cambiar_password %} · contraseña temporal{% endif %}</td>
+      <td class="text-end text-nowrap">
+        {% if u.rol in asignables %}
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('usuarios.editar', id_usuario=u.id_usuario) }}">Editar</a>
+        {% endif %}
+        {% if u.id_usuario != session.id_usuario %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('usuarios.restablecer_password', id_usuario=u.id_usuario) }}">Restablecer contraseña</a>
+          <form class="d-inline" method="post" action="{{ url_for('usuarios.estado', id_usuario=u.id_usuario) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-sm btn-outline-secondary">{{ 'Desactivar' if u.activo else 'Activar' }}</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

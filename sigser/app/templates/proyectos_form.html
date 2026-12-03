@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block contenido %}
+<h1 class="h4 mb-3">{{ 'Nuevo proyecto' if nuevo else 'Editar proyecto' }}</h1>
+<form method="post" class="card card-body shadow-sm" style="max-width:640px" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3">
+    <label class="form-label" for="id_empresa">Empresa *</label>
+    <select class="form-select" id="id_empresa" name="id_empresa" required>
+      <option value="">Selecciona…</option>
+      {% for e in empresas %}
+        <option value="{{ e.id_empresa }}" {{ 'selected' if datos.id_empresa|string == e.id_empresa|string }}>{{ e.razon_social }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="tipo">Tipo *</label>
+    <select class="form-select" id="tipo" name="tipo" required>
+      <option value="">Selecciona…</option>
+      {% for clave, nombre in tipos.items() %}
+        <option value="{{ clave }}" {{ 'selected' if datos.tipo == clave }}>{{ nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {{ campo('titulo', 'Título', datos, req=True, maxlength=150) }}
+  <div class="mb-3">
+    <label class="form-label" for="descripcion">Descripción</label>
+    <textarea class="form-control" id="descripcion" name="descripcion" rows="3">{{ datos.descripcion }}</textarea>
+  </div>
+  {{ campo('cupo', 'Cupo (lugares)', datos, 'number', True) }}
+  {{ campo('horas_requeridas', 'Horas requeridas (ej. 480 servicio social, 500 residencia)', datos, 'number', True) }}
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('proyectos.lista') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

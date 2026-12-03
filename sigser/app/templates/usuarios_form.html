@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block contenido %}
+<h1 class="h4 mb-3">{{ 'Nueva cuenta' if creando else 'Editar cuenta' }}</h1>
+<form method="post" class="card card-body shadow-sm" style="max-width:640px" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ campo('nombre', 'Nombre completo', datos, req=True, maxlength=120) }}
+  {{ campo('correo', 'Correo', datos, 'email', True, 120) }}
+  {{ campo('nombre_usuario', 'Nombre de usuario (opcional)', datos, maxlength=80) }}
+  <div class="form-text mb-3">Minúsculas, números, punto, guion o guion bajo; debe empezar con letra.</div>
+  <div class="mb-3">
+    <label class="form-label" for="rol">Rol *</label>
+    <select class="form-select" id="rol" name="rol" required {% if rol_bloqueado %}disabled{% endif %}>
+      <option value="">Selecciona…</option>
+      {% for r in roles %}
+        <option value="{{ r }}" {% if datos.get('rol') == r %}selected{% endif %}>{{ r }}</option>
+      {% endfor %}
+    </select>
+    {% if rol_bloqueado %}<div class="form-text">No puedes cambiar tu propio rol.</div>{% endif %}
+  </div>
+  {% if creando %}
+  <div class="mb-3">
+    <label class="form-label" for="password">Contraseña temporal (mín. 8) *</label>
+    <input class="form-control" id="password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+    <div class="form-text">La persona deberá cambiarla al entrar por primera vez.</div>
+  </div>
+  {% endif %}
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('usuarios.lista') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

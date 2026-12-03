@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import campo %}
+{% block contenido %}
+<h1 class="h4 mb-3">Perfil de mi empresa</h1>
+<p class="text-muted">Registra los datos institucionales para administrar tus proyectos en SIGSER.</p>
+<form method="post" class="card card-body shadow-sm" style="max-width:720px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ campo('razon_social','Razón social',datos,req=True,maxlength=150) }}
+  {{ campo('rfc','RFC',datos,maxlength=13) }}
+  {{ campo('giro','Giro',datos,maxlength=100) }}
+  {{ campo('responsable','Responsable',datos,maxlength=120) }}
+  {{ campo('correo_contacto','Correo de contacto',datos,'email') }}
+  {{ campo('telefono','Teléfono',datos,maxlength=20) }}
+  {{ campo('direccion','Dirección',datos,maxlength=200) }}
+  <div class="d-flex gap-2"><button class="btn btn-primary">Guardar perfil</button><a class="btn btn-outline-secondary" href="{{ url_for('auth.panel') }}">Cancelar</a></div>
+</form>
+{% endblock %}

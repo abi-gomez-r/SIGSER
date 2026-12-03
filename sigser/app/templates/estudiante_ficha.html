@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">{{ 'Mi perfil' if propio else 'Ficha del estudiante' }}</h1>
+  {% if not propio and puede_gestionar %}
+    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('estudiantes.editar', id_estudiante=f.id_estudiante) }}">Editar</a>
+  {% endif %}
+</div>
+<div class="card card-body shadow-sm mb-3" style="max-width:640px">
+  <dl class="row mb-0">
+    <dt class="col-sm-4">Nombre</dt><dd class="col-sm-8">{{ f.nombre }}</dd>
+    <dt class="col-sm-4">Número de control</dt><dd class="col-sm-8">{{ f.num_control }}</dd>
+    <dt class="col-sm-4">Correo</dt><dd class="col-sm-8">{{ f.correo }}</dd>
+    <dt class="col-sm-4">Carrera</dt><dd class="col-sm-8">{{ f.carrera }}</dd>
+    <dt class="col-sm-4">Semestre</dt><dd class="col-sm-8">{{ f.semestre }}</dd>
+    <dt class="col-sm-4">Total de créditos</dt><dd class="col-sm-8">{{ f.total_creditos if f.total_creditos is not none else 'Sin registrar' }}</dd>
+    <dt class="col-sm-4">Asesor interno</dt><dd class="col-sm-8">{{ f.asesor_interno or 'Sin registrar' }}</dd>
+    <dt class="col-sm-4">Asesor externo</dt><dd class="col-sm-8">{{ f.asesor_externo or 'Sin registrar' }}</dd>
+    {% if not propio %}
+    <dt class="col-sm-4">Teléfono</dt><dd class="col-sm-8">{{ f.telefono or 'Sin registrar' }}</dd>
+    <dt class="col-sm-4">Cuenta</dt><dd class="col-sm-8">{{ 'Activa' if f.activo else 'Inactiva' }}</dd>
+    {% endif %}
+  </dl>
+</div>
+{% if propio %}
+<form method="post" class="card card-body shadow-sm" style="max-width:640px" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3">
+    <label class="form-label" for="telefono">Teléfono</label>
+    <input class="form-control" id="telefono" name="telefono" type="tel" maxlength="20"
+           value="{{ telefono if telefono is defined else (f.telefono or '') }}">
+    <div class="form-text">Los demás datos los registra el personal administrativo.</div>
+  </div>
+  <button class="btn btn-primary align-self-start">Guardar teléfono</button>
+</form>
+{% endif %}
+<a class="d-inline-block mt-3" href="{{ url_for('auth.panel') if propio else url_for('estudiantes.lista') }}">Volver</a>
+{% endblock %}

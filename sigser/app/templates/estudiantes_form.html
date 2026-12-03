@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block contenido %}
+<h1 class="h4 mb-3">{{ 'Nuevo estudiante' if creando else 'Editar estudiante' }}</h1>
+<form method="post" class="card card-body shadow-sm" style="max-width:640px" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ campo('nombre', 'Nombre completo', datos, req=True, maxlength=120) }}
+  {{ campo('correo', 'Correo', datos, 'email', True, 120) }}
+  {{ campo('num_control', 'Número de control (8 dígitos)', datos, req=True, maxlength=8) }}
+  {{ campo('carrera', 'Carrera', datos, req=True, maxlength=80) }}
+  {{ campo('semestre', 'Semestre', datos, 'number', True) }}
+  {{ campo('telefono', 'Teléfono', datos, 'tel', maxlength=20) }}
+  {{ campo('total_creditos', 'Total de créditos', datos, 'number') }}
+  {{ campo('asesor_interno', 'Asesor interno', datos, maxlength=120) }}
+  {{ campo('asesor_externo', 'Asesor externo', datos, maxlength=120) }}
+  {{ campo('nss', 'Número de seguridad social (NSS)', datos, maxlength=20) }}
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="seguro_facultativo_vigente" name="seguro_facultativo_vigente" value="1" {% if datos.seguro_facultativo_vigente in ['1', 'True', 'true'] %}checked{% endif %}>
+    <label class="form-check-label" for="seguro_facultativo_vigente">Seguro facultativo vigente y validado</label>
+  </div>
+  {% if creando %}
+  <div class="mb-3">
+    <label class="form-label" for="password">Contraseña temporal (mín. 8) *</label>
+    <input class="form-control" id="password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+    <div class="form-text">El estudiante deberá cambiarla al entrar por primera vez.</div>
+  </div>
+  {% endif %}
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('estudiantes.lista') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión — SIGSER</title>
+  <link href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/sigser.css') }}" rel="stylesheet">
+</head>
+<body style="display:block">
+<div class="login-pagina">
+  <section class="login-hero">
+    {% if logo_url %}
+      <img class="marca-logo" src="{{ logo_url }}" alt="Instituto Tecnológico de San Juan del Río">
+    {% else %}
+      <span class="marca-sigla" title="Instituto Tecnológico de San Juan del Río">ITSJR</span>
+    {% endif %}
+    <h1>SIGSER</h1>
+    <h2>Sistema Integral de Gestión de Servicio Social y Residencias Profesionales</h2>
+    <p class="itsjr mb-0">Instituto Tecnológico de San Juan del Río</p>
+  </section>
+  <section class="login-panel">
+    <div class="card">
+      <div class="card-body p-4">
+        <h2 class="h4 fw-bold text-center mb-1" style="color:var(--sig-azul-osc)">Iniciar sesión</h2>
+        <p class="text-center text-muted small mb-4">Ingresa con tus datos institucionales</p>
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+          {% for categoria, texto in mensajes %}
+            <div class="alert alert-{{ categoria }}" role="alert">{{ texto }}</div>
+          {% endfor %}
+        {% endwith %}
+        <form method="post" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="mb-3">
+            <label class="form-label" for="identificador">Número de control, usuario o correo</label>
+            <input class="form-control" id="identificador" name="identificador" type="text"
+                   required autofocus autocomplete="username" maxlength="120">
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Contraseña</label>
+            <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password">
+          </div>
+          <button class="btn btn-primary w-100 py-2"><i class="bi bi-box-arrow-in-right me-1"></i> Entrar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

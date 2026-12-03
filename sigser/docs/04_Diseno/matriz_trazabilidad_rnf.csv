@@ -1,0 +1,22 @@
+﻿RNF,Descripcion,Mecanismo_de_diseno,Archivo_codigo,Prueba_ejecutada,Estado
+RNF-01,Solicitar credenciales para acceder,Auth y sesión,app/rutas/auth.py,test_rutas_protegidas_redirigen_a_login_sin_sesion; test_credenciales_invalidas_dan_el_mismo_mensaje_generico; test_bloqueo_tras_intentos_fallidos_y_acceso_al_vencer,Implementado y probado (pruebas automáticas)
+RNF-02,Permisos según tipo de usuario,RBAC y propiedad,app/servicios/permisos.py,pruebas de 403 por rol (módulos 1 y 2); test_quien_puede_descargar_un_reporte; test_solo_los_estudiantes_pueden_postular,"Parcial: verificado en usuarios, estudiantes, postulaciones y reportes; falta empresas y proyectos"
+RNF-03,Contraseñas almacenadas de forma segura,bcrypt,app/servicios/seguridad.py; app/rutas/auth.py,test_hash_de_contrasena_es_bcrypt_y_no_texto_plano; test_reglas_de_contrasena; test_cambio_de_contrasena_rechaza_datos_invalidos,Implementado y probado (pruebas automáticas)
+RNF-04,Proteger información personal y académica,Autorización por objeto,app/rutas/estudiantes.py,test_estudiante_solo_puede_ver_su_propia_ficha; test_estudiante_no_ve_ni_cancela_postulaciones_ajenas; test_quien_puede_descargar_un_reporte,"Parcial: acceso cruzado denegado en fichas, postulaciones y reportes; falta empresas y proyectos"
+RNF-05,Respuesta oportuna (umbral por acordar),Consultas indexadas y medición,—,—,Sin iniciar
+RNF-06,Consultas sin afectar el funcionamiento,Paginación e índices,—,—,Sin iniciar
+RNF-07,Horas y reportes sin pérdida de información,Transacciones y vista de horas,—,—,Sin iniciar
+RNF-08,Interfaz clara,Menú por perfil,app/templates/base.html; app/static/css/sigser.css; app/servicios/menu.py,test_el_menu_de_cada_rol_solo_enlaza_paginas_permitidas,Parcial: menú y paneles por rol implementados; sin evaluación de usabilidad con usuarios
+RNF-09,Formularios ordenados,Formularios etiquetados,app/templates,—,Sin iniciar
+RNF-10,Mensajes de confirmación o error,Mensajes de resultado,app/templates/base.html (flash),test_la_decision_registra_en_bitacora_sin_errores_del_servidor (mensaje de confirmación),Parcial: mensajes de confirmación y error en postulaciones y reportes
+RNF-11,Consulta clara del estado,Estados visibles,—,—,Sin iniciar
+RNF-12,Disponibilidad en periodos de operación,Entorno de operación y monitoreo,—,—,Sin iniciar
+RNF-13,Integridad de los datos,"FK, CHECK, transacciones",sql/sigser_schema.sql; app/datos/db.py,test_estudiante_duplicado_por_numero_de_control_es_rechazado,Parcial
+RNF-14,"Conservar solicitudes, propuestas y horas",Persistencia y respaldo,—,—,Sin iniciar
+RNF-15,Estructura organizada,Separación modular,"app/rutas, app/servicios, app/datos",test_app_registra_todas_las_rutas_de_los_modulos_1_y_2,Parcial: SQL aún en las rutas
+RNF-16,Corregir errores sin afectar otros módulos,Pruebas de regresión,tests/,suite de 85 pruebas,Parcial
+RNF-17,Documentación técnica básica,DDS y manual técnico,README.md; docs/05_Construccion/arquitectura.md,—,Parcial
+RNF-18,Uso desde navegadores compatibles,Pruebas de navegadores,—,—,Sin iniciar
+RNF-19,Adaptación a resoluciones de pantalla,CSS responsivo,app/static/css/sigser.css; app/templates/base.html,—,Parcial: diseño adaptable implementado (menú desplegable en móvil); sin verificar en dispositivos
+RNF-20,Mecanismo de respaldo,Copia de BD y archivos,scripts/respaldar_bd.py; app/datos/respaldo.py,test_respaldo_genera_archivo_con_el_esquema,Parcial: falta respaldo de archivos PDF
+RNF-21,Procedimiento de recuperación,Restauración controlada,—,restauración manual verificada una vez en entorno de pruebas,Parcial: falta procedimiento documentado

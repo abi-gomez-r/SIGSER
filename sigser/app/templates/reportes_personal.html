@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado %}
+{% block contenido %}
+<div class="encabezado">
+  <span class="encabezado-icono"><i class="bi bi-file-earmark-pdf-fill"></i></span>
+  <div><h1>Reportes de avance</h1><p>{{ m.nombre }} · {{ pendientes }} pendiente(s) de revisión</p></div>
+</div>
+<div class="filtros d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-sm {{ 'btn-primary' if not estado_actual else 'btn-outline-primary' }}" href="{{ url_for('reportes.lista', modalidad=modalidad) }}">Todos</a>
+  {% for e in estados %}
+    <a class="btn btn-sm {{ 'btn-primary' if estado_actual == e else 'btn-outline-primary' }}" href="{{ url_for('reportes.lista', modalidad=modalidad, estado=e) }}">{{ e|capitalize }}</a>
+  {% endfor %}
+</div>
+<div class="tarjeta">
+  {% if reportes %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>Estudiante</th><th>Reporte</th><th>Fecha</th><th>Estado</th><th>Revisión</th></tr></thead>
+      <tbody>
+      {% for r in reportes %}
+        <tr>
+          <td>{{ r.estudiante }}<div class="small text-muted">{{ r.num_control }} · {{ r.proyecto }}</div></td>
+          <td>{{ r.titulo }}<div class="small"><a href="{{ url_for('reportes.descargar', modalidad=modalidad, id_documento=r.id_documento) }}"><i class="bi bi-download"></i> {{ r.nombre_archivo }}</a> ({{ r.tamano_kb }} KB)</div></td>
+          <td>{{ r.subido_en.strftime('%d/%m/%Y') }}</td><td>{{ estado(r.estado) }}</td>
+          <td style="min-width:290px">
+            {% if r.estado == 'pendiente' %}
+              <form method="post" action="{{ url_for('reportes.revision', modalidad=modalidad, id_documento=r.id_documento) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input class="form-control form-control-sm mb-2" name="observacion" maxlength="1000" placeholder="Observación (obligatoria al rechazar)">
+                <button class="btn btn-primary btn-sm" name="accion" value="aceptar"><i class="bi bi-check-lg"></i> Aceptar</button>
+                <button class="btn btn-outline-danger btn-sm" name="accion" value="rechazar"><i class="bi bi-x-lg"></i> Rechazar</button>
+              </form>
+            {% else %}
+              <div class="small">{{ r.revisor or '—' }}{% if r.revisado_en %} · {{ r.revisado_en.strftime('%d/%m/%Y') }}{% endif %}</div>
+              <div class="small text-muted">{{ r.observacion or '' }}</div>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="text-muted mb-0">No hay reportes{{ ' con ese estado' if estado_actual }}.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block contenido %}
+<h1 class="h4 mb-3">{{ 'Nueva empresa' if nueva else 'Editar empresa' }}</h1>
+<form method="post" class="card card-body shadow-sm" style="max-width:640px" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {{ campo('razon_social', 'Razón social', datos, req=True, maxlength=150) }}
+  {{ campo('rfc', 'RFC', datos, maxlength=13) }}
+  {{ campo('giro', 'Giro', datos, maxlength=100) }}
+  {{ campo('responsable', 'Responsable', datos, maxlength=120) }}
+  {{ campo('correo_contacto', 'Correo de contacto', datos, 'email', maxlength=120) }}
+  {{ campo('telefono', 'Teléfono', datos, 'tel', maxlength=20) }}
+  {{ campo('direccion', 'Dirección', datos, maxlength=200) }}
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Guardar</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('empresas.lista') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

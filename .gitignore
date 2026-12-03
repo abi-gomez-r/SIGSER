@@ -205,6 +205,15 @@ cython_debug/
 # Temporary file for partial code execution
 tempCodeRunnerFile.py
 
+# Datos locales y copias de trabajo; el entregable versionado vive en sigser/
+logs/
+respaldos/
+almacenamiento/
+*.zip
+actualizacion5/
+sigser_respaldo_incremento5/
+SIGSER_incremento3_secuencial/
+
 # Ruff stuff:
 .ruff_cache/
 

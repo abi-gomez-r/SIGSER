@@ -1,0 +1,11 @@
+LOGO DEL INSTITUTO TECNOLÓGICO DE SAN JUAN DEL RÍO
+==================================================
+Coloca aquí el archivo OFICIAL del logo con uno de estos nombres exactos:
+
+    logo_itsjr.png   (recomendado: fondo transparente, unos 400 px de ancho)
+    logo_itsjr.svg
+    logo_itsjr.jpg / logo_itsjr.jpeg / logo_itsjr.webp
+
+No hay que cambiar código ni reiniciar nada más que la aplicación: aparece en la esquina
+superior izquierda de todas las pantallas y en la pantalla de inicio de sesión.
+Mientras el archivo no exista se muestra el marcador de texto "ITSJR" (no es el logo).

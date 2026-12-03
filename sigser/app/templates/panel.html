@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="bienvenida">
+  <h1>Bienvenida/o, {{ session.nombre }}</h1>
+  <p>Perfil: {{ session.rol|replace('_', ' ')|capitalize }} · Gestión de servicio social y residencias profesionales</p>
+</section>
+{% if aviso %}<div class="alert alert-info">{{ aviso }}</div>{% endif %}
+<div class="row g-3">
+  {% for t in tarjetas %}
+    <div class="col-12 col-md-6 col-xl-4">
+      {% set tag = 'a' if t.url else 'div' %}
+      <{{ tag }} class="tile {{ t.color if t.color != 'azul' else '' }}" {% if t.url %}href="{{ t.url }}"{% endif %}>
+        <span class="tile-icono"><i class="bi {{ t.icono }}"></i></span>
+        <span>
+          <span class="tile-titulo d-block">{{ t.titulo }}</span>
+          <span class="tile-valor d-block">{{ t.valor }}</span>
+          <span class="tile-detalle d-block">{{ t.detalle }}</span>
+        </span>
+      </{{ tag }}>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

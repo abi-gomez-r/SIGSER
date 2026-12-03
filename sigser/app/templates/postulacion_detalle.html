@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado %}
+{% block contenido %}
+<div class="encabezado">
+  <span class="encabezado-icono"><i class="bi {{ m.icono }}"></i></span>
+  <div><h1>Postulación #{{ s.id_solicitud }}</h1><p>{{ m.nombre }} · {{ estado(s.estado) }}</p></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="tarjeta">
+      <h2><i class="bi bi-briefcase-fill"></i> Proyecto</h2>
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Título</dt><dd class="col-sm-8">{{ s.titulo }}</dd>
+        <dt class="col-sm-4">Empresa</dt><dd class="col-sm-8">{{ s.razon_social }}</dd>
+        <dt class="col-sm-4">Descripción</dt><dd class="col-sm-8">{{ s.descripcion or 'Sin descripción' }}</dd>
+        <dt class="col-sm-4">Cupo</dt><dd class="col-sm-8">{{ s.cupo }}</dd>
+      </dl>
+    </div>
+    <div class="tarjeta">
+      <h2><i class="bi bi-person-fill"></i> Estudiante</h2>
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Nombre</dt><dd class="col-sm-8">{{ s.estudiante }}</dd>
+        <dt class="col-sm-4">Número de control</dt><dd class="col-sm-8">{{ s.num_control }}</dd>
+        <dt class="col-sm-4">Carrera</dt><dd class="col-sm-8">{{ s.carrera }} · semestre {{ s.semestre }}</dd>
+        {% if s.revisor %}<dt class="col-sm-4">Resuelta por</dt><dd class="col-sm-8">{{ s.revisor }}</dd>{% endif %}
+      </dl>
+    </div>
+    {% if puede_decidir %}
+    <div class="tarjeta">
+      <h2><i class="bi bi-clipboard2-check-fill"></i> Decisión del coordinador</h2>
+      <form method="post" action="{{ url_for('modalidades.decision', modalidad=modalidad, id_solicitud=s.id_solicitud) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="form-label" for="observacion">Observación (obligatoria al rechazar)</label>
+        <textarea class="form-control mb-3" id="observacion" name="observacion" rows="3" maxlength="1000"></textarea>
+        <div class="d-flex flex-wrap gap-2">
+          {% if 'en_revision' in transiciones and s.estado == 'enviada' %}<button class="btn btn-outline-primary" name="accion" value="revision"><i class="bi bi-hourglass-split me-1"></i>Poner en revisión</button>{% endif %}
+          {% if 'aprobada' in transiciones %}<button class="btn btn-primary" name="accion" value="aprobar"><i class="bi bi-check-lg me-1"></i>Aprobar y asignar</button>{% endif %}
+          {% if 'rechazada' in transiciones %}<button class="btn btn-outline-danger" name="accion" value="rechazar"><i class="bi bi-x-lg me-1"></i>Rechazar</button>{% endif %}
+        </div>
+      </form>
+    </div>
+    {% endif %}
+    {% if puede_cancelar %}
+    <div class="tarjeta">
+      <form method="post" action="{{ url_for('modalidades.cancelar', modalidad=modalidad, id_solicitud=s.id_solicitud) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline-danger"><i class="bi bi-slash-circle me-1"></i>Cancelar mi postulación</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+  <div class="col-lg-5">
+    <div class="tarjeta">
+      <h2><i class="bi bi-clock-history"></i> Historial</h2>
+      <ul class="linea-tiempo">
+        {% for h in historial %}
+          <li><strong>{{ (h.estado_nuevo|replace('_', ' '))|capitalize }}</strong>
+            <div class="small text-muted">{{ h.fecha.strftime('%d/%m/%Y %H:%M') }} · {{ h.nombre }}</div></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h2><i class="bi bi-chat-left-text-fill"></i> Observaciones</h2>
+      {% for o in observaciones %}
+        <div class="mb-3"><div>{{ o.texto }}</div><div class="small text-muted">{{ o.nombre }} · {{ o.fecha.strftime('%d/%m/%Y %H:%M') }}</div></div>
+      {% else %}
+        <p class="text-muted mb-0">Sin observaciones.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<a href="{{ url_for('modalidades.hub', modalidad=modalidad) }}"><i class="bi bi-arrow-left"></i> Volver a {{ m.nombre }}</a>
+{% endblock %}

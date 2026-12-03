@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 m-0">Estudiantes</h1>
+  {% if puede_gestionar %}<a class="btn btn-primary btn-sm" href="{{ url_for('estudiantes.nuevo') }}">+ Nuevo estudiante</a>{% endif %}
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-auto"><input class="form-control form-control-sm" name="q" value="{{ q }}" placeholder="Nombre, control o correo"></div>
+  <div class="col-auto"><button class="btn btn-sm btn-outline-secondary">Buscar</button></div>
+</form>
+<table class="table table-sm table-striped bg-white align-middle">
+  <thead><tr><th>Control</th><th>Nombre</th><th>Correo</th><th>Carrera</th><th>Sem.</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for f in filas %}
+    <tr>
+      <td>{{ f.num_control }}</td><td>{{ f.nombre }}</td><td>{{ f.correo }}</td>
+      <td>{{ f.carrera }}</td><td>{{ f.semestre }}</td>
+      <td>{{ 'Activo' if f.activo else 'Inactivo' }}</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-dark" href="{{ url_for('estudiantes.ver', id_estudiante=f.id_estudiante) }}">Ver</a>
+        {% if puede_gestionar %}
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('estudiantes.editar', id_estudiante=f.id_estudiante) }}">Editar</a>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('estudiantes.restablecer_password', id_estudiante=f.id_estudiante) }}">Contraseña</a>
+        <form class="d-inline" method="post" action="{{ url_for('estudiantes.estado', id_estudiante=f.id_estudiante) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-sm btn-outline-secondary">{{ 'Desactivar' if f.activo else 'Activar' }}</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7" class="text-center text-muted">Sin resultados.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

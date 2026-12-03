@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block contenido %}
+<div class="tarjeta text-center mx-auto" style="max-width:560px">
+  <div class="display-4 fw-bold" style="color:var(--sig-azul)">{{ codigo }}</div>
+  <h1 class="h4">{{ titulo }}</h1>
+  <p class="text-muted">{{ mensaje }}</p>
+  <a class="btn btn-primary" href="{{ url_for('auth.panel') if session.id_usuario else url_for('auth.login') }}">Ir al inicio</a>
+</div>
+{% endblock %}

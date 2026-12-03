@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+# Documentos privados y respaldos (contienen datos personales)
+almacenamiento/*
+!almacenamiento/.gitkeep
+respaldos/
+.vscode/
+# Bitácoras (pueden contener identificadores de usuarios)
+logs/

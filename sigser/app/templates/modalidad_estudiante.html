@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado %}
+{% block contenido %}
+<div class="encabezado">
+  <span class="encabezado-icono"><i class="bi {{ m.icono }}"></i></span>
+  <div><h1>{{ m.nombre }}</h1><p>Proyectos disponibles y seguimiento de tus postulaciones</p></div>
+</div>
+
+{% if asignacion %}
+  <div class="alert alert-success">
+    <i class="bi bi-check-circle-fill me-1"></i> Tienes una asignación activa: <strong>{{ asignacion.titulo }}</strong>.
+    {% if asignacion_aqui %}
+      <a class="alert-link" href="{{ url_for('reportes.lista', modalidad=modalidad) }}">Sube tus reportes de avance</a>.
+    {% else %}
+      Está en otra modalidad; mientras siga activa no puedes postularte a otros proyectos.
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if elegibilidad %}
+<div class="alert {{ 'alert-success' if elegibilidad.puede else 'alert-warning' }}">
+  <strong>{{ 'Requisitos de inicio cumplidos' if elegibilidad.puede else 'Requisitos pendientes' }}</strong>
+  {% if elegibilidad.puede %}
+    <div>Esta modalidad requiere {{ elegibilidad.horas_requeridas }} horas validadas.</div>
+  {% else %}
+    <ul class="mb-0 mt-2">{% for motivo in elegibilidad.motivos %}<li>{{ motivo }}</li>{% endfor %}</ul>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="tarjeta">
+  <h2><i class="bi bi-search"></i> Proyectos disponibles</h2>
+  {% if proyectos %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>Proyecto</th><th>Empresa o institución</th><th class="text-center">Lugares</th><th class="text-end">Postulación</th></tr></thead>
+      <tbody>
+      {% for p in proyectos %}
+        <tr>
+          <td><strong>{{ p.titulo }}</strong><div class="small text-muted">{{ (p.descripcion or '')|truncate(140) }}</div></td>
+          <td>{{ p.razon_social }}</td>
+          <td class="text-center">{{ p.lugares if p.lugares > 0 else 0 }}</td>
+          <td class="text-end">
+            {% if p.mi_estado %}
+              {{ estado(p.mi_estado) }}
+            {% elif not elegibilidad.puede %}
+              <span class="text-muted small">Requisitos pendientes</span>
+            {% elif asignacion or p.lugares <= 0 %}
+              <span class="text-muted small">{{ 'Sin lugares' if p.lugares <= 0 else 'No disponible' }}</span>
+            {% else %}
+              <form method="post" action="{{ url_for('modalidades.postular', modalidad=modalidad, id_proyecto=p.id_proyecto) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-primary btn-sm"><i class="bi bi-send-fill me-1"></i>Postularme</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted mb-0">No hay proyectos abiertos en esta modalidad por ahora.</p>
+  {% endif %}
+</div>
+
+<div class="tarjeta">
+  <h2><i class="bi bi-list-check"></i> Mis postulaciones</h2>
+  {% if postulaciones %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead><tr><th>Folio</th><th>Proyecto</th><th>Empresa</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+      {% for s in postulaciones %}
+        <tr>
+          <td>#{{ s.id_solicitud }}</td><td>{{ s.titulo }}</td><td>{{ s.razon_social }}</td>
+          <td>{{ s.fecha_solicitud.strftime('%d/%m/%Y') }}</td><td>{{ estado(s.estado) }}</td>
+          <td class="text-end"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('modalidades.detalle', modalidad=modalidad, id_solicitud=s.id_solicitud) }}">Ver</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted mb-0">Aún no te has postulado a ningún proyecto de esta modalidad.</p>
+  {% endif %}
+</div>
+{% endblock %}

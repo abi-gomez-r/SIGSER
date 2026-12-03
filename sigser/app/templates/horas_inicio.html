@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<div class="encabezado"><div><h1><i class="bi bi-clock-history"></i> Control diario de horas</h1>
+<p>{{ 'Registra tus jornadas y consulta su validación.' if rol == 'estudiante' else 'Registra jornadas o revisa horas enviadas por estudiantes.' }}</p></div></div>
+<div class="tarjeta"><h2>Asignaciones activas</h2>
+<div class="table-responsive"><table class="table table-striped align-middle">
+<thead><tr>{% if rol == 'empresa' %}<th>Estudiante</th><th>Número de control</th>{% endif %}<th>Proyecto</th><th>Modalidad</th><th>Horas requeridas</th><th></th></tr></thead>
+<tbody>{% for a in filas %}<tr>
+{% if rol == 'empresa' %}<td>{{ a.estudiante }}</td><td>{{ a.num_control }}</td>{% endif %}
+<td>{{ a.titulo }}</td><td>{{ a.tipo|replace('_', ' ')|title }}</td><td>{{ a.horas_requeridas }}</td>
+<td><a class="btn btn-primary btn-sm" href="{{ url_for('horas.detalle', id_asignacion=a.id_asignacion) }}">Registrar / consultar</a></td>
+</tr>{% else %}<tr><td colspan="{{ 6 if rol == 'empresa' else 4 }}">No hay asignaciones activas asociadas a tu cuenta.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

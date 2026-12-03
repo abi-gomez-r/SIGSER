@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado %}
+{% block contenido %}
+<div class="encabezado">
+  <span class="encabezado-icono"><i class="bi {{ m.icono }}"></i></span>
+  <div><h1>{{ m.nombre }}: postulaciones</h1>
+    <p>{{ 'Revisa y decide las postulaciones de los estudiantes.' if session.rol == 'coordinador' else 'Consulta de postulaciones (la decisión corresponde al coordinador).' }}</p></div>
+</div>
+<div class="filtros d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-sm {{ 'btn-primary' if not estado_actual else 'btn-outline-primary' }}" href="{{ url_for('modalidades.hub', modalidad=modalidad) }}">Todas</a>
+  {% for e in estados %}
+    <a class="btn btn-sm {{ 'btn-primary' if estado_actual == e else 'btn-outline-primary' }}"
+       href="{{ url_for('modalidades.hub', modalidad=modalidad, estado=e) }}">
+      {{ e|replace('_', ' ')|capitalize }} <span class="badge text-bg-light ms-1">{{ conteos.get(e, 0) }}</span>
+    </a>
+  {% endfor %}
+</div>
+<div class="tarjeta">
+  {% if filas %}
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle mb-0">
+      <thead><tr><th>Folio</th><th>Estudiante</th><th>Proyecto</th><th>Empresa</th><th>Fecha</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+      {% for s in filas %}
+        <tr>
+          <td>#{{ s.id_solicitud }}</td>
+          <td>{{ s.estudiante }}<div class="small text-muted">{{ s.num_control }}</div></td>
+          <td>{{ s.titulo }}</td><td>{{ s.razon_social }}</td>
+          <td>{{ s.fecha_solicitud.strftime('%d/%m/%Y') }}</td><td>{{ estado(s.estado) }}</td>
+          <td class="text-end"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('modalidades.detalle', modalidad=modalidad, id_solicitud=s.id_solicitud) }}">{{ 'Revisar' if session.rol == 'coordinador' and s.estado in ('enviada', 'en_revision') else 'Ver' }}</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted mb-0">No hay postulaciones{{ ' con ese estado' if estado_actual }}.</p>
+  {% endif %}
+</div>
+{% endblock %}

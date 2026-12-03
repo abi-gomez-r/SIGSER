@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3"><div><h1 class="h4 mb-1">Mis proyectos</h1><div class="text-muted small">{{ empresa.razon_social }}</div></div><a class="btn btn-primary btn-sm" href="{{ url_for('proyectos.nuevo_empresa') }}">+ Publicar proyecto</a></div>
+<div class="table-responsive"><table class="table table-sm table-striped bg-white align-middle"><thead><tr><th>Proyecto</th><th>Modalidad</th><th>Cupo</th><th>Horas</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for p in filas %}<tr><td>{{ p.titulo }}{% if p.descripcion %}<div class="small text-muted">{{ p.descripcion }}</div>{% endif %}</td><td>{{ tipos[p.tipo] }}</td><td>{{ p.cupo }}</td><td>{{ p.horas_requeridas }}</td><td>{{ p.estado|capitalize }}</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('proyectos.editar_empresa',id_proyecto=p.id_proyecto) }}">Editar</a><form class="d-inline" method="post" action="{{ url_for('proyectos.estado_empresa',id_proyecto=p.id_proyecto) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-secondary">{{ 'Cerrar' if p.estado=='abierto' else 'Reabrir' }}</button></form></td></tr>{% else %}<tr><td colspan="6" class="text-center text-muted">Aún no has publicado proyectos.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
