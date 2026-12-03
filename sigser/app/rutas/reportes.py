@@ -88,12 +88,20 @@ def descargar(modalidad, id_documento):
     if session["rol"] == ESTUDIANTE and d["id_estudiante"] != _id_estudiante():
         registrar_evento("acceso_denegado", recurso=f"reporte:{id_documento}")
         abort(403)
-    archivo = servicio.ruta_segura(datos.ruta_de(id_documento) or "")
+    try:
+        archivo = servicio.ruta_segura(datos.ruta_de(id_documento) or "")
+    except (OSError, TypeError, ValueError) as e:
+        registrar_error("reporte_descargar_ruta", e)
+        abort(404)
     if not archivo:
         abort(404)
     registrar_evento("reporte_descargado", id_documento=id_documento)
-    respuesta = send_file(archivo, mimetype="application/pdf", as_attachment=True,
-                          download_name=d["nombre_archivo"])
+    try:
+        respuesta = send_file(archivo, mimetype="application/pdf", as_attachment=True,
+                              download_name=d["nombre_archivo"])
+    except (OSError, TypeError, ValueError) as e:
+        registrar_error("reporte_descargar_archivo", e)
+        abort(404)
     respuesta.headers["Cache-Control"] = "private, no-store"
     return respuesta
 

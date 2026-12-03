@@ -71,7 +71,16 @@ def tamano_kb(contenido):
 def ruta_segura(relativa):
     """Ruta absoluta del archivo si está dentro del almacenamiento privado; si no, None."""
     base = raiz_almacenamiento()
-    destino = (base / relativa).resolve()
+    if not relativa:
+        return None
+    texto = str(relativa).strip().replace("\\", "/")
+    ruta = Path(texto)
+    if not texto or ruta.is_absolute() or ruta.drive:
+        return None
+    partes = [parte for parte in texto.split("/") if parte not in ("", ".")]
+    if ".." in partes:
+        return None
+    destino = (base / Path(*partes)).resolve()
     if base in destino.parents and destino.is_file():
         return destino
     return None

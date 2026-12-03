@@ -16,7 +16,7 @@ from ayudas import CLAVE, CON_BD, MOTIVO_SIN_BD, BaseConBD, pdf_bytes, pdf_cifra
 from app import create_app
 from app.config import Config
 from app.servicios.menu import construir_menu
-from app.servicios.reportes import validar_reporte
+from app.servicios.reportes import ruta_segura, validar_reporte
 from app.servicios.solicitudes import puede_transicionar
 
 SS, RES = "servicio-social", "residencias"
@@ -141,6 +141,20 @@ class PruebasSinBD(unittest.TestCase):
                     errores, contenido = validar_reporte(archivo, titulo)
                     self.assertTrue(errores)
                     self.assertIsNone(contenido)
+
+    def test_ruta_segura_normaliza_separadores_de_windows(self):
+        carpeta = Path(Config.ALMACENAMIENTO_DIR) / "reportes" / "7"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        archivo = carpeta / "reporte.pdf"
+        archivo.write_bytes(b"%PDF-prueba")
+        try:
+            with self.app.app_context():
+                encontrada = ruta_segura("reportes\\7\\reporte.pdf")
+                fuera = ruta_segura("../reportes/7/reporte.pdf")
+            self.assertEqual(encontrada, archivo.resolve())
+            self.assertIsNone(fuera)
+        finally:
+            archivo.unlink()
 
 
 @unittest.skipUnless(CON_BD, MOTIVO_SIN_BD)
